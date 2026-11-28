@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head data-own>
+<meta charset="utf-8" data-own>
+<meta name="viewport" content="width=device-width, initial-scale=1" data-own>
+<title data-own>VRFS Server Shop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" data-own>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800;900&display=swap" rel="stylesheet" data-own>
+<style data-own>
+/* VOICE: loud, honest creator shop – direct, fast, no checkout bureaucracy
+   IDEA: a game's item shop: tiles like loot cards, purchase happens via DM
+   PICTURE: the product shelf itself, at the top, covers showing the member count
+   COLOUR and TYPE: cobalt field, white, sun-yellow accent; Archivo 800/400
+   LAYOUT: blue header band, shelf overlaps it, then how-to-buy, FAQ, footer */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1014);--ink:light-dark(#0e1224,#f1f2f6);--mute:light-dark(#5a6075,#a3a8b8);
+--card:light-dark(#f2f3f8,#1a1c23);--line:light-dark(#dfe2ec,#2a2d37);
+--blue:light-dark(#1f3cff,#2a44f0);--blueInk:#ffffff;--sun:#ffd400;--sunInk:#1a1400;--dc:#5865f2;--red:light-dark(#d5202a,#ff5a5f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;text-wrap:balance;margin:0;font-weight:800}
+h1{font-size:clamp(32px,5.4vw,52px)}h2{font-size:clamp(26px,3.6vw,36px)}h3{font-size:19px}
+a{color:inherit}
+button,input,textarea,select{font:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding-top:clamp(28px,4vw,64px);padding-bottom:clamp(28px,4vw,64px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:2px solid transparent;font-weight:700;cursor:pointer;text-decoration:none;white-space:nowrap;background:var(--card);color:var(--ink)}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,.chip:focus-visible,.cover:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.btn.sun{background:var(--sun);color:var(--sunInk)}
+.btn.dc{background:var(--dc);color:#fff}
+.btn.ghost{background:transparent;border-color:currentColor}
+.btn.sm{min-height:36px;padding:0 12px;font-size:14px;border-radius:10px}
+.btn.danger{color:var(--red)}
+/* Kopfband */
+.top{background:var(--blue);color:var(--blueInk);padding-bottom:110px}
+nav{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:18px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;text-decoration:none;margin-right:auto}
+.logo i{width:34px;height:34px;border-radius:9px;background:var(--sun);display:grid;place-items:center;color:var(--sunInk);font-style:normal;font-size:17px;box-shadow:inset -4px -4px 0 rgba(0,0,0,.15)}
+nav .links{display:flex;gap:18px;flex-wrap:wrap}
+nav .links a{text-decoration:none;font-weight:500;opacity:.9}
+nav .links a:hover{opacity:1;text-decoration:underline}
+nav .short{display:none}
+.logo span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hero{padding:clamp(20px,4vw,48px) 0 0;display:grid;gap:14px;max-width:760px}
+.hero p{margin:0;font-size:17px;opacity:.92;max-width:62ch}
+.pills{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.pills span{background:rgba(255,255,255,.14);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:500}
+.pills b{color:var(--sun)}
+/* Regal */
+.shelf{margin-top:-80px;position:relative}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:var(--bg);border-radius:16px;padding:12px;box-shadow:0 10px 30px rgba(10,20,80,.18)}
+.bar input{flex:1 1 220px;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;font-size:16px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);font-weight:700;cursor:pointer;font-size:14px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:20px;margin-top:22px}
+.card{background:var(--card);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line)}
+.cover{position:relative;aspect-ratio:4/3;cursor:pointer;display:block;width:100%;border:0;padding:0;background:#333}
+.cover svg,.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.badge{position:absolute;top:12px;left:12px;background:var(--sun);color:var(--sunInk);font-weight:800;font-size:13px;padding:4px 10px;border-radius:8px}
+.body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cat{font-size:13px;color:var(--mute);font-weight:500}
+.body p{margin:0;color:var(--mute);font-size:15px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.price{font-size:24px;font-weight:900;white-space:nowrap;margin-right:auto}
+.card .row .price{flex:1 0 100%}
+.card .row .btn{flex:1 1 0}
+.btn.line{background:transparent;border-color:var(--line)}
+.empty{grid-column:1/-1;text-align:center;padding:48px 16px;background:var(--card);border-radius:18px;color:var(--mute)}
+/* Ablauf */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px;margin-top:24px}
+.step{border-top:4px solid var(--ink);padding-top:14px}
+.step b{display:block;font-size:44px;font-weight:900;line-height:1;color:var(--blue)}
+.step p{margin:6px 0 0;color:var(--mute)}
+.dm{background:var(--dc);color:#fff;border-radius:22px;padding:clamp(22px,4vw,40px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:center;margin-top:36px}
+.dm .name{font-size:clamp(26px,4vw,40px);font-weight:900;overflow-wrap:anywhere}
+.dm .acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.dm .btn{background:#fff;color:#1d2170}
+.dm .btn.ghost{background:transparent;color:#fff}
+/* FAQ */
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:700;font-size:17px;min-height:28px}
+details p{margin:8px 0 0;color:var(--mute);max-width:70ch;white-space:pre-line}
+footer{background:var(--blue);color:#fff;padding:28px 0;margin-top:40px}
+footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;font-size:14px}
+/* Cart button */
+.fab{position:fixed;right:16px;bottom:16px;z-index:20;box-shadow:0 8px 24px rgba(0,0,0,.3);min-height:52px;border-radius:16px}
+.fab span{background:var(--sunInk);color:var(--sun);border-radius:999px;padding:0 8px;font-size:14px}
+/* Overlays */
+.ov{position:fixed;inset:0;background:rgba(5,8,25,.6);z-index:50;display:grid;place-items:center;padding:16px;overflow-y:auto}
+.ov[hidden]{display:none}
+.box{background:var(--bg);color:var(--ink);border-radius:20px;width:min(560px,100%);max-height:calc(100vh - 32px);overflow-y:auto;padding:22px;position:relative}
+.box.wide{width:min(760px,100%)}
+.x{position:absolute;z-index:3;top:12px;right:12px;width:44px;height:44px;border-radius:12px;border:0;background:var(--card);color:var(--ink);font-size:22px;cursor:pointer}
+.detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.detail .cover{border-radius:14px;overflow:hidden;cursor:default}
+.detail ul{padding-left:20px;margin:8px 0;color:var(--mute)}
+.lines{list-style:none;padding:0;margin:14px 0;display:grid;gap:10px}
+.lines li{display:flex;gap:10px;align-items:center;background:var(--card);border-radius:12px;padding:10px 12px}
+.lines li span{flex:1}
+.lines li b{white-space:nowrap}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:36px;height:36px;border-radius:9px;border:0;background:var(--bg);color:var(--ink);font-weight:800;cursor:pointer}
+.total{display:flex;justify-content:space-between;font-size:20px;font-weight:900;padding:6px 2px 14px}
+.copyrow{display:flex;gap:10px;align-items:center;background:var(--card);border-radius:12px;padding:10px 12px;margin:8px 0}
+.copyrow code{flex:1;font-size:17px;font-weight:700;overflow-wrap:anywhere;font-family:inherit}
+textarea.msg{width:100%;min-height:110px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:10px 12px;font-size:16px;resize:vertical}
+.num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;font-size:14px;margin-right:8px;flex:none}
+.sh{display:flex;align-items:center;font-weight:700;margin-top:16px}
+.hint{font-size:14px;color:var(--mute);margin:6px 0 0}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;z-index:60;font-weight:700;max-width:calc(100% - 32px);text-align:center}
+.toast[hidden]{display:none}
+@media (prefers-reduced-motion:no-preference){.card{transition:transform .18s ease,box-shadow .18s ease}.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(10,20,80,.16)}}
+@media(max-width:700px){.detail,.dm{grid-template-columns:minmax(0,1fr)}.dm .acts{justify-content:flex-start}nav .links{display:none}nav{flex-wrap:nowrap}.card .cover{aspect-ratio:16/9}nav .long{display:none}nav .short{display:inline}footer{padding-bottom:90px}}
+</style>
+</head>
+<body>
+
+<header class="top" data-own>
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="#products"><i id="logoMark">V</i><span id="shopName">VRFS Server Shop</span></a>
+      <div class="links"><a href="#products">Products</a><a href="#how">How to buy</a><a href="#faq">FAQ</a></div>
+      <a class="btn sun sm" href="#how"><span class="long">Message me on Discord</span><span class="short">Discord</span></a>
+    </nav>
+    <div class="hero">
+      <h1 id="tagline">VRFS Server Shop</h1>
+      <p id="intro"></p>
+      <div class="pills"><span>Buy via <b>Discord DM</b></span><span>Fast handover</span><span>Questions? Just DM me</span></div>
+    </div>
+  </div>
+</header>
+
+<main data-own>
+  <section class="wrap shelf" id="products" aria-label="Products">
+    <div class="bar">
+      <input id="q" type="search" placeholder="Search products …" aria-label="Search products">
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="wrap band" id="how">
+    <h2>How buying works</h2>
+    <div class="steps">
+      <div class="step"><b>1</b><h3>Pick a server</h3><p>Add what you want to your cart – or just hit “Buy”.</p></div>
+      <div class="step"><b>2</b><h3>Message me on Discord</h3><p>Copy my username and the ready-made message and send it to me as a DM.</p></div>
+      <div class="step"><b>3</b><h3>Pay &amp; receive</h3><p>We sort out the payment in the chat, then the server is handed over to you.</p></div>
+    </div>
+    <div class="dm">
+      <div><div style="opacity:.85;font-weight:500">My Discord</div><div class="name" id="dmName"></div></div>
+      <div class="acts"><button class="btn" type="button" id="dmCopy">Copy username</button><a class="btn ghost" id="dmOpen" href="https://discord.com/app">Open Discord</a></div>
+    </div>
+  </section>
+
+  <section class="wrap band" id="faq">
+    <h2>FAQ</h2>
+    <div id="faqList" style="margin-top:12px"></div>
+  </section>
+</main>
+
+<footer data-own><div class="wrap"><span id="footName">VRFS Server Shop</span><span>Purchases &amp; support via Discord: <b id="footDc"></b></span></div></footer>
+
+<button class="btn sun fab" id="fab" type="button" data-own>Cart <span id="fabCount">0</span></button>
+
+<div class="ov" id="ovDetail" hidden data-own><div class="box wide" role="dialog" aria-modal="true" aria-label="Product details"><button class="x" type="button" data-close aria-label="Close">×</button><div id="detailBody"></div></div></div>
+<div class="ov" id="ovCart" hidden data-own><div class="box" role="dialog" aria-modal="true" aria-label="Cart"><button class="x" type="button" data-close aria-label="Close">×</button><h2>Your cart</h2><div id="cartBody"></div></div></div>
+<div class="ov" id="ovBuy" hidden data-own><div class="box" role="dialog" aria-modal="true" aria-label="Buy via Discord"><button class="x" type="button" data-close aria-label="Close">×</button><h2>Buy via Discord</h2><div id="buyBody"></div></div></div>
+<div class="toast" id="toast" hidden data-own></div>
+
+<script type="application/json" id="state" data-own>{"shop": {"name": "VRFS Server Shop", "tagline": "VRFS leagues & teams, ready to take over.", "intro": "Established VRFS league and team Discord servers with active members. Pick one and buy it directly via Discord DM.", "discord": "capidabest", "link": ""}, "sample": false, "faq": [["How do I pay?", "DM me on Discord with the server you want. We sort out the payment in the chat."], ["When do I get the server?", "As soon as the payment is confirmed, the server is handed over to you on Discord."], ["Can I ask questions before buying?", "Of course – just send me a DM before you buy."]], "products": [{"id": "p1", "name": "VRFS League 3K Members", "price": 35, "cat": "Leagues", "desc": "VRFS league server with 3K members – qualified for dashboard, badge and POC server.", "details": ["3K members", "Qualified for dashboard", "Badge", "POC server"], "badge": "Qualified", "color": "#1f3cff", "stat": "3K", "img": "", "hidden": false}, {"id": "p2", "name": "VRFS League 2K Members", "price": 20, "cat": "Leagues", "desc": "VRFS league server with 2K members.", "details": ["2K members"], "badge": "", "color": "#e8521f", "stat": "2K", "img": "", "hidden": false}, {"id": "p3", "name": "VRFS Team 1.2K Members", "price": 10, "cat": "Teams", "desc": "VRFS team server with 1.2K members.", "details": ["1.2K members"], "badge": "", "color": "#0f9d76", "stat": "1.2K", "img": "", "hidden": false}, {"id": "p4", "name": "VRFS League 1.2K Members", "price": 10, "cat": "Leagues", "desc": "VRFS league server with 1.2K members.", "details": ["1.2K members"], "badge": "", "color": "#111827", "stat": "1.2K", "img": "", "hidden": false}]}</script>
+
+<script data-own>
+{
+const $ = s => document.querySelector(s);
+const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S = JSON.parse($('#state').textContent);
+const fmt = v => { const n = Number(v); if (!(n > 0)) return 'Free'; const w = Math.abs(n - Math.round(n)) < 1e-9; return new Intl.NumberFormat('en-IE',{style:'currency',currency:'EUR',minimumFractionDigits:w ? 0 : 2,maximumFractionDigits:2}).format(n); };
+const safeColor = c => /^#[0-9a-f]{6}$/i.test(c || '') ? c : '#1f3cff';
+const safeImg = s => typeof s === 'string' && /^data:image\/(png|jpe?g|webp|gif);base64,/i.test(s) ? s : '';
+const dcLink = () => /^https:\/\//.test(S.shop.link || '') ? S.shop.link : 'https://discord.com/app';
+let filter = 'All', query = '';
+let cart = {};
+try { cart = JSON.parse(localStorage.getItem('dshop-cart') || '{}') || {}; } catch (e) { cart = {}; }
+const saveCart = () => { try { localStorage.setItem('dshop-cart', JSON.stringify(cart)); } catch (e) {} };
+
+function kind(cat) {
+  const c = String(cat || '').toLowerCase();
+  if (/league|team|server|communit|member|clan/.test(c)) return 'users';
+  if (/script|code|tool|plugin|mod/.test(c)) return 'code';
+  if (/3d|asset|model|map/.test(c)) return 'cube';
+  if (/sound|musik|audio|sfx|beat/.test(c)) return 'wave';
+  if (/vorlage|template|preset/.test(c)) return 'tiles';
+  if (/grafik|bild|design|thumb|foto|overlay|skin/.test(c)) return 'pic';
+  if (/key|game|spiel|code/.test(c)) return 'key';
+  return 'file';
+}
+const ICON = {
+  code: '<path d="M38 34 L22 50 L38 66" /><path d="M62 34 L78 50 L62 66" /><path d="M55 28 L45 72" />',
+  cube: '<polygon points="50,20 80,36 50,52 20,36" fill="#fff" stroke="none"/><polygon points="20,36 50,52 50,84 20,68" fill="#fff" fill-opacity=".55" stroke="none"/><polygon points="50,52 80,36 80,68 50,84" fill="#fff" fill-opacity=".8" stroke="none"/>',
+  wave: [18,30,42,54,66,78].map((x,i) => { const h = [16,34,48,28,40,20][i]; return `<line x1="${x+2}" y1="${50-h/2}" x2="${x+2}" y2="${50+h/2}"/>`; }).join(''),
+  tiles: '<rect x="22" y="22" width="24" height="24" rx="5" fill="#fff" stroke="none"/><rect x="54" y="22" width="24" height="24" rx="5" fill="#fff" fill-opacity=".6" stroke="none"/><rect x="22" y="54" width="24" height="24" rx="5" fill="#fff" fill-opacity=".6" stroke="none"/><rect x="54" y="54" width="24" height="24" rx="5" fill="#fff" stroke="none"/>',
+  pic: '<rect x="20" y="26" width="60" height="48" rx="6"/><circle cx="64" cy="40" r="5" fill="#fff" stroke="none"/><path d="M24 70 L42 50 L56 64 L64 56 L76 70" />',
+  key: '<circle cx="36" cy="50" r="12"/><path d="M48 50 H80 M70 50 V60 M78 50 V58"/>',
+  users: '<circle cx="50" cy="36" r="11"/><path d="M30 76 C30 60 70 60 70 76"/><circle cx="25" cy="44" r="7"/><path d="M12 74 C12 64 26 60 32 64"/><circle cx="75" cy="44" r="7"/><path d="M88 74 C88 64 74 60 68 64"/>',
+  file: '<path d="M32 20 H58 L70 32 V80 H32 Z"/><path d="M58 20 V32 H70"/><path d="M40 50 H62 M40 60 H62 M40 70 H54"/>'
+};
+function coverArt(p) {
+  const img = safeImg(p.img);
+  if (img) return `<img src="${img}" alt="">`;
+  const c = safeColor(p.color), id = 'g' + esc(p.id).replace(/[^a-z0-9]/gi, '');
+  return `<svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><pattern id="${id}" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="6" height="12" fill="#fff" fill-opacity=".06"/></pattern>
+    <radialGradient id="${id}l" cx=".3" cy=".2" r="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".7" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+    <rect width="160" height="120" fill="${c}"/><rect width="160" height="120" fill="url(#${id})"/><rect width="160" height="120" fill="url(#${id}l)"/>
+    ${p.stat ? `<text x="80" y="72" text-anchor="middle" font-family="Archivo,system-ui,sans-serif" font-weight="900" font-size="46" fill="#fff">${esc(p.stat)}</text>${kind(p.cat) === 'users' ? '<text x="80" y="94" text-anchor="middle" font-family="Archivo,system-ui,sans-serif" font-weight="700" font-size="14" fill="#fff" fill-opacity=".85">members</text>' : ''}`
+    : `<ellipse cx="80" cy="100" rx="38" ry="6" fill="#000" fill-opacity=".22"/><g transform="translate(40 14) scale(.8)" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">${ICON[kind(p.cat)]}</g>`}</svg>`;
+}
+const visible = () => S.products.filter(p => !p.hidden);
+const find = id => S.products.find(p => p.id === id);
+
+function renderShop() {
+  const sh = S.shop;
+  document.title = sh.name || 'Shop';
+  $('#shopName').textContent = sh.name; $('#footName').textContent = '© ' + new Date().getFullYear() + ' ' + sh.name;
+  $('#logoMark').textContent = (sh.name || 'S').trim().charAt(0).toUpperCase() || 'S';
+  $('#tagline').textContent = sh.tagline; $('#intro').textContent = sh.intro; $('#intro').hidden = !sh.intro;
+  $('#dmName').textContent = '@' + sh.discord.replace(/^@/, ''); $('#footDc').textContent = '@' + sh.discord.replace(/^@/, '');
+  $('#dmOpen').href = dcLink();
+  const cats = ['All', ...new Set(visible().map(p => p.cat).filter(Boolean))];
+  if (!cats.includes(filter)) filter = 'All';
+  $('#chips').innerHTML = cats.map(c => `<button class="chip" type="button" data-cat="${esc(c)}" aria-pressed="${c === filter}">${esc(c)}</button>`).join('');
+  const q = query.trim().toLowerCase();
+  const list = visible().filter(p => (filter === 'All' || p.cat === filter) && (!q || (p.name + ' ' + p.desc + ' ' + p.cat).toLowerCase().includes(q)));
+  $('#grid').innerHTML = list.length ? list.map(p => `<article class="card">
+    <button class="cover" type="button" data-detail="${esc(p.id)}" aria-label="Details for ${esc(p.name)}">${coverArt(p)}${p.badge ? `<span class="badge">${esc(p.badge)}</span>` : ''}</button>
+    <div class="body"><span class="cat">${esc(p.cat)}</span><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p>
+      <div class="row"><span class="price">${fmt(p.price)}</span><button class="btn sm line" type="button" data-add="${esc(p.id)}" aria-label="Add ${esc(p.name)} to cart">+ Cart</button><button class="btn sm dc" type="button" data-buy="${esc(p.id)}">Buy</button></div></div>
+  </article>`).join('') : `<div class="empty">${visible().length ? 'No products found. Try a different search.' : 'Products coming soon.'}</div>`;
+  $('#faqList').innerHTML = S.faq.map(f => `<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('');
+  renderFab();
+}
+function cartLines() { return Object.entries(cart).map(([id, n]) => ({p: find(id), n})).filter(l => l.p && !l.p.hidden && l.n > 0); }
+function renderFab() { const n = cartLines().reduce((a, l) => a + l.n, 0); $('#fabCount').textContent = n; }
+const open = id => { $(id).hidden = false; const f = $(id).querySelector('button,input'); if (f) f.focus(); };
+const close = id => { $(id).hidden = true; };
+let toastT;
+function toast(t) { const el = $('#toast'); el.textContent = t; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => el.hidden = true, 2600); }
+async function copy(text, okMsg) {
+  try { await navigator.clipboard.writeText(text); toast(okMsg); return true; }
+  catch (e) { toast('Copy not available – please select the text and copy it.'); return false; }
+}
+
+function showDetail(id) {
+  const p = find(id); if (!p) return;
+  $('#detailBody').innerHTML = `<div class="detail"><div class="cover">${coverArt(p)}${p.badge ? `<span class="badge">${esc(p.badge)}</span>` : ''}</div>
+    <div style="display:grid;gap:10px;align-content:start"><span class="cat">${esc(p.cat)}</span><h2>${esc(p.name)}</h2><p style="margin:0">${esc(p.desc)}</p>
+    ${p.details && p.details.length ? `<ul>${p.details.map(d => `<li>${esc(d)}</li>`).join('')}</ul>` : ''}
+    <div class="price" style="font-size:30px">${fmt(p.price)}</div>
+    <div class="row" style="padding:0"><button class="btn dc" type="button" data-buy="${esc(p.id)}">Buy via Discord</button><button class="btn" type="button" data-add="${esc(p.id)}">Add to cart</button></div></div></div>`;
+  open('#ovDetail');
+}
+function renderCart() {
+  const lines = cartLines();
+  if (!lines.length) { $('#cartBody').innerHTML = '<p class="hint" style="margin:16px 0">Your cart is empty.</p><button class="btn" type="button" data-close>Keep browsing</button>'; return; }
+  const sum = lines.reduce((a, l) => a + l.n * Number(l.p.price || 0), 0);
+  $('#cartBody').innerHTML = `<ul class="lines">${lines.map(l => `<li><span>${esc(l.p.name)}</span><div class="qty"><button type="button" data-dec="${esc(l.p.id)}" aria-label="Less">−</button><b>${l.n}</b><button type="button" data-inc="${esc(l.p.id)}" aria-label="More">+</button></div><b>${fmt(l.n * l.p.price)}</b></li>`).join('')}</ul>
+    <div class="total"><span>Total</span><span>${fmt(sum)}</span></div>
+    <button class="btn dc" type="button" data-buycart style="width:100%">Order via Discord</button>`;
+}
+function message(lines) {
+  const sum = lines.reduce((a, l) => a + l.n * Number(l.p.price || 0), 0);
+  return "Hi! I'd like to buy:\n" + lines.map(l => `- ${l.n > 1 ? l.n + '× ' : ''}${l.p.name} (${fmt(l.n * l.p.price)})`).join('\n') + (lines.length > 1 || lines[0].n > 1 ? `\nTotal: ${fmt(sum)}` : '') + `\n(via ${S.shop.name})`;
+}
+function showBuy(lines) {
+  const name = S.shop.discord.replace(/^@/, '');
+  $('#buyBody').innerHTML = `<div class="sh"><span class="num">1</span>Copy my Discord username</div>
+    <div class="copyrow"><code>@${esc(name)}</code><button class="btn sm" type="button" id="cpName">Copy</button></div>
+    <div class="sh"><span class="num">2</span>Copy the message</div>
+    <textarea class="msg" id="msgText" aria-label="Message">${esc(message(lines))}</textarea>
+    <button class="btn sm" type="button" id="cpMsg" style="margin-top:8px">Copy message</button>
+    <div class="sh"><span class="num">3</span>Send me a DM on Discord</div>
+    <p class="hint">Open Discord, search for <b>@${esc(name)}</b> and send the message. We sort out the payment in the chat.</p>
+    <a class="btn dc" href="${esc(dcLink())}" target="_blank" rel="noopener" style="width:100%;margin-top:12px">Open Discord</a>`;
+  $('#cpName').onclick = () => copy(name, 'Username copied');
+  $('#cpMsg').onclick = () => copy($('#msgText').value, 'Message copied');
+  open('#ovBuy');
+}
+function addToCart(id) { cart[id] = (cart[id] || 0) + 1; saveCart(); renderFab(); toast('Added to cart'); }
+
+/* ---------- Events ---------- */
+document.addEventListener('click', e => {
+  const t = e.target.closest('button,a');
+  if (e.target.classList.contains('ov')) { e.target.hidden = true; return; }
+  if (!t) return;
+  const d = t.dataset;
+  if ('close' in d) { const ov = t.closest('.ov'); if (ov) ov.hidden = true; }
+  else if (d.cat) { filter = d.cat; renderShop(); }
+  else if (d.detail) showDetail(d.detail);
+  else if (d.add) addToCart(d.add);
+  else if (d.buy) { const p = find(d.buy); if (p) { close('#ovDetail'); showBuy([{p, n: 1}]); } }
+  else if (d.inc) { cart[d.inc] = (cart[d.inc] || 0) + 1; saveCart(); renderCart(); renderFab(); }
+  else if (d.dec) { cart[d.dec] = (cart[d.dec] || 0) - 1; if (cart[d.dec] <= 0) delete cart[d.dec]; saveCart(); renderCart(); renderFab(); }
+  else if ('buycart' in d) { const l = cartLines(); if (l.length) { close('#ovCart'); showBuy(l); } }
+});
+$('#fab').onclick = () => { renderCart(); open('#ovCart'); };
+$('#q').oninput = e => { query = e.target.value; renderShop(); };
+$('#dmCopy').onclick = () => copy(S.shop.discord.replace(/^@/, ''), 'Username copied');
+document.addEventListener('keydown', e => { if (e.key === 'Escape') for (const o of document.querySelectorAll('.ov:not([hidden])')) o.hidden = true; });
+
+renderShop();
+}
+</script>
+</body>
+</html>
